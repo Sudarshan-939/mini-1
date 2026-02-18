@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+env/
+venv/
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+flask_session/
+frontend/assets/plots/
+# Keep plots if they are static assets but maybe not generated ones?
+# The static plots are pre-generated analysis?
+# If so, keep them.

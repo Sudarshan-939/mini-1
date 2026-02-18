@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Crop Recommendation Results</h1>
+            <a href="/" class="back-btn">← Back to Form</a>
+        </header>
+
+        <div class="results-container">
+            {% if result.success %}
+                <div class="main-recommendation">
+                    <div class="recommendation-card primary">
+                        <h2>Recommended Crop</h2>
+                        <div class="crop-name">{{ result.recommended_crop|title }}</div>
+                        <div class="confidence">Confidence: {{ result.confidence }}%</div>
+                    </div>
+                </div>
+
+                {% if result.weather_info %}
+                <div class="weather-info">
+                    <h3>Weather Data Used</h3>
+                    <div class="weather-details">
+                        <div class="weather-item">
+                            <span class="label">City:</span>
+                            <span class="value">{{ result.weather_info.city }}</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">Temperature:</span>
+                            <span class="value">{{ result.weather_info.temperature }}°C</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">Humidity:</span>
+                            <span class="value">{{ result.weather_info.humidity }}%</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">Rainfall:</span>
+                            <span class="value">{{ result.weather_info.rainfall|round(2) }} mm</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">Condition:</span>
+                            <span class="value">{{ result.weather_info.weather|title }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="input-parameters">
+                    <h3>Input Parameters</h3>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <span class="label">Nitrogen (N):</span>
+                            <span class="value">{{ result.input_parameters.N }} kg/ha</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">Phosphorus (P):</span>
+                            <span class="value">{{ result.input_parameters.P }} kg/ha</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">Potassium (K):</span>
+                            <span class="value">{{ result.input_parameters.K }} kg/ha</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">pH Level:</span>
+                            <span class="value">{{ result.input_parameters.ph }}</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">Temperature:</span>
+                            <span class="value">{{ result.input_parameters.temperature }}°C</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">Humidity:</span>
+                            <span class="value">{{ result.input_parameters.humidity }}%</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="label">Rainfall:</span>
+                            <span class="value">{{ result.input_parameters.rainfall }} mm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alternative-recommendations">
+                    <h3>Alternative Recommendations</h3>
+                    <div class="recommendations-grid">
+                        {% for rec in result.top_recommendations %}
+                        <div class="recommendation-card {% if loop.index == 1 %}secondary{% else %}tertiary{% endif %}">
+                            <div class="crop-rank">#{{ loop.index }}</div>
+                            <div class="crop-name">{{ rec.crop|title }}</div>
+                            <div class="confidence">{{ rec.probability }}%</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            {% else %}
+                <div class="error-message">
+                    <h2>❌ Error</h2>
+                    <p>{{ result.error }}</p>
+                    <a href="/" class="back-btn">Try Again</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
